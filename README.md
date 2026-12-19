@@ -1,54 +1,54 @@
-# My Game
+# Spike Wars
 
-A game for the Arcade on an iPod running
-[PodBox](https://github.com/anthonyfletcher/podbox).
+A turn-based artillery game for the Arcade on an iPod running
+[PodBox](https://github.com/anthonyfletcher/podbox). Spike and Team Spike
+take on The Obtuse, a CPU team, on an island that every explosion carves
+up. Craters below sea level flood.
 
-## Making it
+## Playing it
 
-1. Open the [Arcade IDE](https://anthonyfletcher.github.io/podbox/ide/) in
-   Chrome or Edge, choose **Cart > Open folder**, and pick this
-   repository's `mygame` folder. Edit, run and test it there; the IDE saves
-   back into the folder.
-2. Commit and push. GitHub builds the game: open the **Actions** tab, the
-   latest run, and download the game under **Artifacts**: it comes as a
-   zip holding the `.pbg`. A mistake in the code shows there with its file
-   and line.
-3. Copy the `.pbg` into the iPod's `Games` folder, and choose **Arcade** on
-   its main menu.
+- **On the iPod:** download `spikewars.pbg` from the latest
+  [release](https://github.com/anthonyfletcher/podbox-game-spike-wars/releases),
+  copy it into the iPod's `Games` folder, eject, and choose **Arcade** on
+  the main menu.
+- **In a browser:** <https://anthonyfletcher.github.io/podbox-game-spike-wars/>,
+  with the keys or a phone's touch wheel.
 
-The first build gives the game an id of its own (its saves and scores are
-kept under it) and commits that change, so pull before your next push.
+| | |
+|---|---|
+| Wheel | aim |
+| Prev, Next | walk |
+| Play | jump; twice quickly for a back-flip |
+| Select | hold to charge, let go to fire |
+| Menu | choose a weapon (hold it for the pause menu) |
 
-To publish a version, push a tag -- `git tag v1 && git push --tags` -- and
-the `.pbg` is attached to a release of that name.
+The difficulty and the number of Tris a team are on the title screen and
+in the pause menu's Settings.
 
-Each push to the main branch also puts the game on the web, playable in a
-browser with the keys or a phone's touch wheel: turn on **Settings > Pages**
-with the `gh-pages` branch as its source, once, and it is at
-`https://<you>.github.io/<this repository>/`, 480 by 360 pixels, or smaller
-in a smaller window. `SCALE` in `.github/workflows/build.yml` sets the size:
-1 to 4 times 160 by 120, or `fit` to fill the window. GitHub serves Pages
-free for a public repository; a private one needs a paid plan. A game that plays the
-owner's music cannot be a web page: set `PAGE` to `false` in
-`.github/workflows/build.yml` for one.
+## Changing it
 
-To rename the game, change `name` in `mygame/cart.json`. To rename the
-folder, change `CART` in `.github/workflows/build.yml` to match.
+The game is the `spikewars` folder. Open it in the
+[Arcade IDE](https://anthonyfletcher.github.io/podbox/ide/) in Chrome or
+Edge with **Cart > Open folder**; it saves back into the folder. Every push
+builds `spikewars.pbg` (the **Actions** tab, under **Artifacts**) and puts
+the web page up to date. Push a tag -- `git tag v2 && git push --tags` --
+to attach the `.pbg` to a release of that name.
 
-## Learning
+`SPEC.md` is the game's design: the rules, the numbers and how it keeps
+inside an iPod's time. The weapon sprites are drawn by
+`python tools/make_sheet.py spikewars/sheet.png`, so change them there
+rather than in `sheet.png`.
 
-- [The manual](https://github.com/anthonyfletcher/podbox/blob/master/arcade/manual/README.md):
-  a tutorial that builds a whole game, then a chapter for each part of the
-  Arcade.
-- [Every function](https://github.com/anthonyfletcher/podbox/blob/master/arcade/sdk/api.md),
-  one line each.
+`auto.sh` builds a copy with the CPU playing both teams and runs it in
+`pbgvm`, for long unattended runs. It uses the SDK in `.podbox`, fetched
+as `CLAUDE.md` describes:
 
-With [Claude Code](https://claude.com/claude-code), the Arcade skill in
+```sh
+sh auto.sh /tmp/sw 3 9000 --units 2>units.txt
+```
+
+The [Arcade manual](https://github.com/anthonyfletcher/podbox/blob/master/arcade/manual/README.md)
+covers the language and every function. With
+[Claude Code](https://claude.com/claude-code), the Arcade skill in
 `.claude/skills/podbox-arcade` is loaded when you ask for help with the
 game.
-
-## Licence
-
-The template is under the 0BSD licence (`LICENSE`): your game is yours,
-under whatever licence you choose. The skill in `.claude/skills` is text
-from the PodBox manual, under the GPL version 2.

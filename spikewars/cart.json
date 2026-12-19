@@ -1,0 +1,16 @@
+{
+  "id": "7e27dc8a8612e436",
+  "name": "Spike Wars",
+  "author": "",
+  "version": "1",
+  "rate": 33,
+  "menu_button": "game",
+  "help": "Turn the wheel to aim. Prev and Next walk, Play jumps (twice for a back-flip). Hold Select to charge, let go to fire. Press Menu to pick a weapon.",
+  "options": [
+    { "name": "level", "title": "Difficulty", "type": "choice",
+      "choices": ["Easy", "Normal", "Hard"], "default": 1,
+      "help": "How well the CPU aims, and how hard it looks for a shot" },
+    { "name": "crew", "title": "Tris per team", "type": "number",
+      "min": 1, "max": 4, "default": 3 }
+  ]
+}
