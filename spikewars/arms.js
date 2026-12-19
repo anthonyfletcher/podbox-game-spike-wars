@@ -169,7 +169,7 @@ function fire(i, wpn, e, pw) {
     var ang = face[i] > 0 ? e : 0.5 - e;
     var cx = crew.x[i] + 3, cy = crew.y[i] + 3;
     var t = team[i];
-    if (ammo[t * 6 + wpn] > 0) ammo[t * 6 + wpn]--;
+    if (ammo[t * 6 + wpn] > 0 && --ammo[t * 6 + wpn] == 0) weapon[t] = POINTER;
     if (wpn == SCATTER) { scatter(i, ang); return; }
     if (wpn == PRISM) {
         var j = launch(shots, PRISM, cx, crew.y[i] + 5, 0, 0, i);
